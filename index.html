@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAP Therapies | Patient Intake</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f7f7;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    .container {
+        max-width: 550px;
+        margin: 30px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px #00000012;
+    }
+
+    h1 {
+        color: #04979C;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    h2, .subtitle {
+        text-align: center;
+    }
+
+    .subtitle {
+        color: #04979C;
+        font-style: italic;
+        margin-bottom: 30px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .upload {
+        border: 2px dashed #04979C;
+        padding: 20px;
+        background: #f5fbfb;
+    }
+
+    button {
+        background: #04979C;
+        color: white;
+        border: none;
+        padding: 15px;
+        width: 100%;
+        border-radius: 6px;
+        margin-top: 25px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    .notice {
+        padding: 12px;
+        background: #fff4db;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>LEAP THERAPIES</h1>
+    <div class="subtitle">
+        Speech and Occupational Therapy
+    </div>
+
+    <h2>Insurance Card Upload</h2>
+
+    <p class="notice">
+        Development preview only.
+        Do not enter actual patient information.
+        Submissions are disabled.
+    </p>
+
+    <form id="intake">
+
+        <label for="firstName">Patient First Name</label>
+        <input id="firstName" type="text"
+               autocomplete="off" required>
+
+        <label for="lastName">Patient Last Name</label>
+        <input id="lastName" type="text"
+               autocomplete="off" required>
+
+        <label for="dob">Date of Birth</label>
+        <input id="dob" type="date" required>
+
+        <label for="front">Front of Insurance Card</label>
+        <input id="front" type="file"
+               class="upload"
+               accept="image/*,application/pdf" required>
+
+        <label for="back">Back of Insurance Card</label>
+        <input id="back" type="file"
+               class="upload"
+               accept="image/*,application/pdf" required>
+
+        <button type="submit">
+            Submit Insurance Information
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    document.getElementById("intake")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Preview only. No information was transmitted.");
+        });
+</script>
+
+</body>
+</html>
