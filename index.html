@@ -4,9 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LEAP Therapies | Patient Intake</title>
+<meta name="robots" content="noindex, nofollow">
+
+<title>LEAP Therapies | Credit Card Update</title>
 
 <style>
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         font-family: Arial, sans-serif;
         background: #f2f7f7;
@@ -27,115 +33,358 @@
     h1 {
         color: #04979C;
         text-align: center;
+        font-size: 32px;
         margin-bottom: 5px;
     }
 
-    h2, .subtitle {
+    h2 {
         text-align: center;
+        margin-top: 25px;
     }
 
     .subtitle {
+        text-align: center;
         color: #04979C;
         font-style: italic;
-        margin-bottom: 30px;
+    }
+
+    .description {
+        text-align: center;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    .section-title {
+        color: #04979C;
+        font-size: 19px;
+        font-weight: bold;
+        margin-top: 30px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #ddd;
     }
 
     label {
         display: block;
         font-weight: bold;
-        margin-top: 20px;
+        margin-top: 18px;
+        font-size: 14px;
     }
 
-    input {
+    input, select {
         width: 100%;
         padding: 12px;
         margin-top: 8px;
         border: 1px solid #ccc;
         border-radius: 6px;
-        box-sizing: border-box;
         font-size: 16px;
+        background: white;
     }
 
-    .upload {
-        border: 2px dashed #04979C;
-        padding: 20px;
-        background: #f5fbfb;
+    input:focus, select:focus {
+        outline: 2px solid #04979C;
+        border-color: #04979C;
+    }
+
+    .row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .column {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .authorization {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 25px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .authorization input {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .authorization label {
+        margin-top: 4px;
+        font-weight: normal;
     }
 
     button {
         background: #04979C;
         color: white;
         border: none;
-        padding: 15px;
+        padding: 16px;
         width: 100%;
-        border-radius: 6px;
+        border-radius: 7px;
         margin-top: 25px;
         font-size: 17px;
+        font-weight: bold;
         cursor: pointer;
     }
 
+    button:hover {
+        background: #037d82;
+    }
+
     .notice {
-        padding: 12px;
+        padding: 14px;
         background: #fff4db;
+        border: 1px solid #ebd49c;
         border-radius: 6px;
-        font-size: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-top: 20px;
+    }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #777;
+        margin-top: 25px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            padding: 22px;
+            margin: 10px auto;
+        }
     }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
     <h1>LEAP THERAPIES</h1>
+
     <div class="subtitle">
         Speech and Occupational Therapy
     </div>
 
-    <h2>Insurance Card Upload</h2>
+    <h2>Credit Card Update</h2>
 
-    <p class="notice">
-        Development preview only.
-        Do not enter actual patient information.
-        Submissions are disabled.
+    <p class="description">
+        Please complete the information below to update
+        the payment method associated with your
+        patient's account.
     </p>
 
-    <form id="intake">
+    <div class="notice">
+        <strong>Development Preview</strong><br>
+        Do not enter actual patient or credit card
+        information. Data submission is disabled.
+    </div>
 
-        <label for="firstName">Patient First Name</label>
-        <input id="firstName" type="text"
-               autocomplete="off" required>
+    <form id="creditCardForm" autocomplete="off"
+          onsubmit="return false;">
 
-        <label for="lastName">Patient Last Name</label>
-        <input id="lastName" type="text"
-               autocomplete="off" required>
+        <div class="section-title">
+            Patient Information
+        </div>
 
-        <label for="dob">Date of Birth</label>
-        <input id="dob" type="date" required>
+        <div class="row">
 
-        <label for="front">Front of Insurance Card</label>
-        <input id="front" type="file"
-               class="upload"
-               accept="image/*,application/pdf" required>
+            <div class="column">
+                <label for="firstName">
+                    Patient First Name
+                </label>
+                <input id="firstName"
+                       type="text"
+                       required>
+            </div>
 
-        <label for="back">Back of Insurance Card</label>
-        <input id="back" type="file"
-               class="upload"
-               accept="image/*,application/pdf" required>
+            <div class="column">
+                <label for="lastName">
+                    Patient Last Name
+                </label>
+                <input id="lastName"
+                       type="text"
+                       required>
+            </div>
 
-        <button type="submit">
-            Submit Insurance Information
+        </div>
+
+        <label for="dob">Patient Date of Birth</label>
+
+        <input id="dob"
+               type="date"
+               required>
+
+        <div class="section-title">
+            Payment Information
+        </div>
+
+        <label for="cardholder">
+            Cardholder Name
+        </label>
+
+        <input id="cardholder"
+               type="text"
+               placeholder="Name as shown on card"
+               required>
+
+        <label for="cardNumber">
+            Credit Card Number
+        </label>
+
+        <input id="cardNumber"
+               type="text"
+               inputmode="numeric"
+               maxlength="23"
+               placeholder="0000 0000 0000 0000"
+               autocomplete="off"
+               required>
+
+        <div class="row">
+
+            <div class="column">
+
+                <label for="expMonth">
+                    Expiration Month
+                </label>
+
+                <select id="expMonth" required>
+                    <option value="">Month</option>
+                    <option value="01">01 - January</option>
+                    <option value="02">02 - February</option>
+                    <option value="03">03 - March</option>
+                    <option value="04">04 - April</option>
+                    <option value="05">05 - May</option>
+                    <option value="06">06 - June</option>
+                    <option value="07">07 - July</option>
+                    <option value="08">08 - August</option>
+                    <option value="09">09 - September</option>
+                    <option value="10">10 - October</option>
+                    <option value="11">11 - November</option>
+                    <option value="12">12 - December</option>
+                </select>
+
+            </div>
+
+            <div class="column">
+
+                <label for="expYear">
+                    Expiration Year
+                </label>
+
+                <select id="expYear" required>
+                    <option value="">Year</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <label for="zip">
+            Billing ZIP Code
+        </label>
+
+        <input id="zip"
+               type="text"
+               inputmode="numeric"
+               maxlength="5"
+               pattern="[0-9]{5}"
+               placeholder="Billing ZIP code"
+               required>
+
+        <div class="section-title">
+            Authorization
+        </div>
+
+        <div class="authorization">
+
+            <input id="authorize"
+                   type="checkbox"
+                   required>
+
+            <label for="authorize">
+                I certify that I am the cardholder
+                or an authorized user of this payment
+                method and authorize LEAP Therapies
+                to update the payment information
+                associated with the patient's account.
+            </label>
+
+        </div>
+
+        <button type="button" id="previewButton">
+            Update Credit Card
         </button>
 
     </form>
 
+    <div class="footer">
+        LEAP Therapies<br>
+        Speech and Occupational Therapy<br>
+        leaptherapies.com
+    </div>
+
 </div>
 
 <script>
-    document.getElementById("intake")
+
+    // Populate expiration years automatically.
+
+    const yearSelect =
+        document.getElementById("expYear");
+
+    const currentYear =
+        new Date().getFullYear();
+
+    for (let year = currentYear;
+         year <= currentYear + 15;
+         year++) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = year;
+        option.textContent = year;
+
+        yearSelect.appendChild(option);
+    }
+
+    // Format card number locally in the browser.
+
+    document.getElementById("cardNumber")
+        .addEventListener("input", function() {
+
+            this.value = this.value
+                .replace(/\D/g, "")
+                .substring(0, 19)
+                .replace(/(.{4})/g, "$1 ")
+                .trim();
+        });
+
+    // Development preview only.
+    // No information is transmitted or stored.
+
+    document.getElementById("creditCardForm")
         .addEventListener("submit", function(event) {
             event.preventDefault();
-            alert("Preview only. No information was transmitted.");
         });
+
+    document.getElementById("previewButton")
+        .addEventListener("click", function() {
+
+            alert(
+                "Development preview only. " +
+                "No information has been submitted or stored."
+            );
+        });
+
 </script>
 
 </body>
